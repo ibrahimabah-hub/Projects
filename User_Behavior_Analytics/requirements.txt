@@ -7,3 +7,4 @@ sqlmodel>=0.0.47
 httpx>=0.24.1
 pytest
 flake8
+alembic

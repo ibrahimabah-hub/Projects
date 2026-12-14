@@ -6,9 +6,13 @@ import psycopg2
 
 load_dotenv()
 
-DATABASE_URL = f"postgresql+psycopg2://{os.getenv('db_user')}:{os.getenv('db_pass')}@{os.getenv('db_host')}:5432/{os.getenv('db_name')}"
+DATABASE_URL = f"postgresql+psycopg2://{os.getenv('dc_db_user')}:{os.getenv('dc_db_pass')}@{os.getenv('dc_db_host')}:5432/{os.getenv('dc_db_name')}"
 
 engine = create_engine(DATABASE_URL)
+
+#URL_DATABASE = f"{os.getenv('DC_DATABASE')}"
+#engine = create_engine(URL_DATABASE)
+
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -26,4 +30,5 @@ def get_db():
         db.close()
         
 def get_connection():
-    return psycopg2.connect(host = os.getenv('db_host'), database=os.getenv("db_name"), user=os.getenv("db_user"), password=os.getenv("db_pass"))
+    #return psycopg2.connect(host = os.getenv('db_host'), database=os.getenv("db_name"), user=os.getenv("db_user"), password=os.getenv("db_pass"))
+    return psycopg2.connect(host = os.getenv('dc_db_host'), database=os.getenv("dc_db_name"), user=os.getenv("dc_db_user"), password=os.getenv("dc_db_pass"))

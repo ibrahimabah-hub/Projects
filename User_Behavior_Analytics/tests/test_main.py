@@ -1,9 +1,36 @@
 from fastapi.testclient import TestClient
-
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 from app.main import app
+from database.database import get_db
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+DATABASE_URL = f"postgresql+psycopg2://postgres:{os.getenv('dc_db_pass')}@localhost:5433/uba"
+test_engine = create_engine(
+    DATABASE_URL
+)
+ 
+TestingSessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=test_engine,
+)
+ 
+def override_get_db():
+    db = TestingSessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+ 
+app.dependency_overrides[get_db] = override_get_db
+
 from database.database import _add_tables
 
-_add_tables()
 client = TestClient(app)
 
 def test_greeting():

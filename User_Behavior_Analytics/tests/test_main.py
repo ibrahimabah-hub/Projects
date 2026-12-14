@@ -9,7 +9,8 @@ import os
 
 load_dotenv()
 
-DATABASE_URL = f"postgresql+psycopg2://postgres:{os.getenv('dc_db_pass')}@localhost:5433/uba"
+DATABASE_URL = f"{os.getenv("DC_DATABASE")}"
+
 test_engine = create_engine(
     DATABASE_URL
 )
